@@ -58,9 +58,6 @@ export const ResultsDashboard = ({
       <p className="text-sm text-muted-foreground mb-2 font-medium">{label}</p>
       <div className="flex items-baseline gap-2">
         <p className={`text-3xl font-bold ${highlight ? 'text-accent' : 'text-foreground'}`}>{value}</p>
-        {percentage !== undefined && (
-          <span className="text-sm font-semibold text-accent">({percentage.toFixed(1)}%)</span>
-        )}
       </div>
     </Card>
   );
