@@ -37,17 +37,17 @@ const Index = () => {
   const [monthlyCost, setMonthlyCost] = useState(0);
 
   // Calculations
-  const totalRequests = connectionRequests * duration;
-  const acceptedConnections = totalRequests * (acceptanceRate / 100);
-  const replies = acceptedConnections * (replyRate / 100);
-  const positiveReplies = replies * (positiveResponseRate / 100);
-  const negativeReplies = replies * ((100 - positiveResponseRate) / 100);
-  const meetings = positiveReplies * (meetingRateFromPositive / 100);
-  const deals = meetings * (closingRate / 100);
-  const customerLTV = averageTicketPrice * averagePurchasesPerCustomer;
-  const revenue = deals * customerLTV;
-  const totalServiceCost = monthlyCost * duration;
-  const roi = totalServiceCost > 0 ? ((revenue - totalServiceCost) / totalServiceCost) * 100 : 0;
+  const totalRequests = Math.round(connectionRequests * duration);
+  const acceptedConnections = Math.round(totalRequests * (acceptanceRate / 100));
+  const replies = Math.round(acceptedConnections * (replyRate / 100));
+  const positiveReplies = Math.round(replies * (positiveResponseRate / 100));
+  const negativeReplies = Math.round(replies * ((100 - positiveResponseRate) / 100));
+  const meetings = Math.round(positiveReplies * (meetingRateFromPositive / 100));
+  const deals = Math.round(meetings * (closingRate / 100));
+  const customerLTV = Math.round(averageTicketPrice * averagePurchasesPerCustomer);
+  const revenue = Math.round(deals * customerLTV);
+  const totalServiceCost = Math.round(monthlyCost * duration);
+  const roi = totalServiceCost > 0 ? Math.round(((revenue - totalServiceCost) / totalServiceCost) * 100) : 0;
 
   const currencySymbol = currencies[currency as keyof typeof currencies];
 
