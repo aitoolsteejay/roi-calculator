@@ -65,7 +65,7 @@ export const ResultsDashboard = ({
   return (
     <div className="space-y-6">
       {/* Top Highlight Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
           <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Total Revenue Generated</p>
           <p className="text-3xl font-bold text-accent">{formatCurrency(revenue)}</p>
@@ -74,11 +74,6 @@ export const ResultsDashboard = ({
         <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
           <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Return on Investment</p>
           <p className="text-3xl font-bold text-accent">{Math.round(roi)}%</p>
-        </Card>
-
-        <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
-          <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Customer LTV</p>
-          <p className="text-3xl font-bold text-accent">{formatCurrency(customerLTV)}</p>
         </Card>
       </div>
 
