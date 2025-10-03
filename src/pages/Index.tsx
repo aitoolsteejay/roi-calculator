@@ -159,6 +159,12 @@ const Index = () => {
                 setDuration={setDuration}
                 monthlyCost={monthlyCost}
                 setMonthlyCost={setMonthlyCost}
+                acceptedConnections={acceptedConnections}
+                replies={replies}
+                positiveReplies={positiveReplies}
+                negativeReplies={negativeReplies}
+                meetings={meetings}
+                deals={deals}
               />
             </div>
           </div>

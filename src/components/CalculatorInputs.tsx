@@ -28,6 +28,13 @@ export interface CalculatorInputsProps {
   setDuration: (value: number) => void;
   monthlyCost: number;
   setMonthlyCost: (value: number) => void;
+  // Calculated values to display
+  acceptedConnections?: number;
+  replies?: number;
+  positiveReplies?: number;
+  negativeReplies?: number;
+  meetings?: number;
+  deals?: number;
 }
 
 const currencies = [
@@ -65,6 +72,12 @@ export const CalculatorInputs = ({
   setDuration,
   monthlyCost,
   setMonthlyCost,
+  acceptedConnections = 0,
+  replies = 0,
+  positiveReplies = 0,
+  negativeReplies = 0,
+  meetings = 0,
+  deals = 0,
 }: CalculatorInputsProps) => {
   const formatNumber = (value: number) => {
     return value.toLocaleString('en-US');
@@ -78,212 +91,243 @@ export const CalculatorInputs = ({
 
   return (
     <TooltipProvider>
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Currency</Label>
-          <Select value={currency} onValueChange={setCurrency}>
-            <SelectTrigger className="bg-input border-border text-foreground">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="bg-popover border-border">
-              {currencies.map((curr) => (
-                <SelectItem key={curr.code} value={curr.code} className="text-foreground">
-                  {curr.code} – {curr.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      <div className="space-y-8">
+        {/* Basic Settings */}
+        <div className="space-y-4 pb-6 border-b border-border">
+          <div className="space-y-2">
+            <Label className="text-sm font-semibold text-foreground">Currency</Label>
+            <Select value={currency} onValueChange={setCurrency}>
+              <SelectTrigger className="bg-input border-border text-foreground">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-popover border-border">
+                {currencies.map((curr) => (
+                  <SelectItem key={curr.code} value={curr.code} className="text-foreground">
+                    {curr.code} – {curr.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-semibold text-foreground">Requests / Month</Label>
+            <Input
+              type="number"
+              value={connectionRequests}
+              onChange={(e) => setConnectionRequests(parseFloat(e.target.value) || 0)}
+              className="bg-input border-border text-foreground"
+              min="0"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-semibold text-foreground">Duration</Label>
+            <Select value={duration.toString()} onValueChange={(value) => setDuration(parseInt(value))}>
+              <SelectTrigger className="bg-input border-border text-foreground">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-popover border-border">
+                <SelectItem value="1" className="text-foreground">1 Month</SelectItem>
+                <SelectItem value="3" className="text-foreground">3 Months</SelectItem>
+                <SelectItem value="6" className="text-foreground">6 Months</SelectItem>
+                <SelectItem value="12" className="text-foreground">12 Months</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Connection Requests per Month</Label>
-          <Input
-            type="number"
-            value={connectionRequests}
-            onChange={(e) => setConnectionRequests(parseFloat(e.target.value) || 0)}
-            className="bg-input border-border text-foreground"
-            min="0"
-          />
-        </div>
-
-        <div className="space-y-3">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">Acceptance Rate</Label>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="w-4 h-4 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Accepted Connections = Total Requests × (Acceptance Rate ÷ 100)</p>
-                </TooltipContent>
-              </Tooltip>
+        {/* Conversion Rates */}
+        <div className="space-y-5">
+          <h3 className="font-semibold text-foreground">Conversion Rates</h3>
+          
+          <div className="space-y-2">
+            <div className="flex justify-between items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-medium text-foreground">Acceptance</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Accepted = Total Requests × Rate</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-accent">{acceptanceRate}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(acceptedConnections).toLocaleString()}</span>
+              </div>
             </div>
-            <span className="text-sm font-bold text-accent">{acceptanceRate}%</span>
+            <Slider
+              value={[acceptanceRate]}
+              onValueChange={(value) => setAcceptanceRate(value[0])}
+              max={100}
+              step={5}
+              className="cursor-pointer"
+            />
           </div>
-          <Slider
-            value={[acceptanceRate]}
-            onValueChange={(value) => setAcceptanceRate(value[0])}
-            max={100}
-            step={5}
-            className="cursor-pointer"
-          />
-        </div>
 
-        <div className="space-y-3">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">Reply Rate</Label>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="w-4 h-4 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Total Replies = Accepted Connections × (Reply Rate ÷ 100)</p>
-                </TooltipContent>
-              </Tooltip>
+          <div className="space-y-2">
+            <div className="flex justify-between items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-medium text-foreground">Reply</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Replies = Accepted × Rate</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-accent">{replyRate}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(replies).toLocaleString()}</span>
+              </div>
             </div>
-            <span className="text-sm font-bold text-accent">{replyRate}%</span>
+            <Slider
+              value={[replyRate]}
+              onValueChange={(value) => setReplyRate(value[0])}
+              max={100}
+              step={5}
+              className="cursor-pointer"
+            />
           </div>
-          <Slider
-            value={[replyRate]}
-            onValueChange={(value) => setReplyRate(value[0])}
-            max={100}
-            step={5}
-            className="cursor-pointer"
-          />
-        </div>
 
-        <div className="space-y-3">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">Positive Response Rate</Label>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="w-4 h-4 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Positive Responses = Total Replies × (Positive Rate ÷ 100)</p>
-                </TooltipContent>
-              </Tooltip>
+          <div className="space-y-2">
+            <div className="flex justify-between items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-medium text-foreground">Positive</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Positive = Replies × Rate</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-accent">{positiveResponseRate}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(positiveReplies).toLocaleString()}</span>
+              </div>
             </div>
-            <span className="text-sm font-bold text-accent">{positiveResponseRate}%</span>
+            <Slider
+              value={[positiveResponseRate]}
+              onValueChange={(value) => setPositiveResponseRate(value[0])}
+              max={100}
+              step={5}
+              className="cursor-pointer"
+            />
           </div>
-          <Slider
-            value={[positiveResponseRate]}
-            onValueChange={(value) => setPositiveResponseRate(value[0])}
-            max={100}
-            step={5}
-            className="cursor-pointer"
-          />
-        </div>
 
-        <div className="space-y-2">
-          <div className="flex justify-between items-center">
-            <Label className="text-sm font-semibold text-muted-foreground">Negative Response Rate</Label>
-            <span className="text-sm font-bold text-muted-foreground">{negativeResponseRate}%</span>
+          <div className="space-y-2 opacity-60">
+            <div className="flex justify-between items-center">
+              <Label className="text-xs font-medium text-muted-foreground">Negative (auto)</Label>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-muted-foreground">{negativeResponseRate}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(negativeReplies).toLocaleString()}</span>
+              </div>
+            </div>
+            <div className="h-1.5 bg-secondary rounded-full">
+              <div 
+                className="h-full bg-muted-foreground/50 rounded-full transition-all"
+                style={{ width: `${negativeResponseRate}%` }}
+              />
+            </div>
           </div>
-          <div className="h-2 bg-secondary rounded-full">
-            <div 
-              className="h-full bg-muted-foreground/50 rounded-full transition-all"
-              style={{ width: `${negativeResponseRate}%` }}
+
+          <div className="space-y-2">
+            <div className="flex justify-between items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-medium text-foreground">Meeting</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Meetings = Positive × Rate</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-accent">{meetingRateFromPositive}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(meetings).toLocaleString()}</span>
+              </div>
+            </div>
+            <Slider
+              value={[meetingRateFromPositive]}
+              onValueChange={(value) => setMeetingRateFromPositive(value[0])}
+              max={100}
+              step={5}
+              className="cursor-pointer"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex justify-between items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-medium text-foreground">Closing</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Deals = Meetings × Rate</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-sm font-bold text-accent">{closingRate}%</span>
+                <span className="text-xs text-muted-foreground">= {Math.round(deals).toLocaleString()}</span>
+              </div>
+            </div>
+            <Slider
+              value={[closingRate]}
+              onValueChange={(value) => setClosingRate(value[0])}
+              max={100}
+              step={5}
+              className="cursor-pointer"
             />
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">Meeting Rate from Positive Responses</Label>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="w-4 h-4 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Meetings = Positive Responses × (Meeting Rate ÷ 100)</p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <span className="text-sm font-bold text-accent">{meetingRateFromPositive}%</span>
+        {/* Revenue Settings */}
+        <div className="space-y-4 pt-6 border-t border-border">
+          <h3 className="font-semibold text-foreground">Revenue</h3>
+          
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground">Avg Ticket Price</Label>
+            <Input
+              type="text"
+              value={formatNumber(averageTicketPrice)}
+              onChange={(e) => setAverageTicketPrice(parseNumber(e.target.value))}
+              className="bg-input border-border text-foreground"
+            />
           </div>
-          <Slider
-            value={[meetingRateFromPositive]}
-            onValueChange={(value) => setMeetingRateFromPositive(value[0])}
-            max={100}
-            step={5}
-            className="cursor-pointer"
-          />
-        </div>
 
-        <div className="space-y-3">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">Sales Closing Rate</Label>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="w-4 h-4 text-muted-foreground" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Deals Closed = Meetings × (Closing Rate ÷ 100)</p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <span className="text-sm font-bold text-accent">{closingRate}%</span>
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground">Purchases / Customer</Label>
+            <Input
+              type="number"
+              value={averagePurchasesPerCustomer}
+              onChange={(e) => setAveragePurchasesPerCustomer(parseFloat(e.target.value) || 0)}
+              className="bg-input border-border text-foreground"
+              min="0"
+              step="0.1"
+            />
           </div>
-          <Slider
-            value={[closingRate]}
-            onValueChange={(value) => setClosingRate(value[0])}
-            max={100}
-            step={5}
-            className="cursor-pointer"
-          />
-        </div>
 
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Average Ticket Price</Label>
-          <Input
-            type="text"
-            value={formatNumber(averageTicketPrice)}
-            onChange={(e) => setAverageTicketPrice(parseNumber(e.target.value))}
-            className="bg-input border-border text-foreground"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Average Purchases per Customer</Label>
-          <Input
-            type="number"
-            value={averagePurchasesPerCustomer}
-            onChange={(e) => setAveragePurchasesPerCustomer(parseFloat(e.target.value) || 0)}
-            className="bg-input border-border text-foreground"
-            min="0"
-            step="0.1"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Duration (Months)</Label>
-          <Select value={duration.toString()} onValueChange={(value) => setDuration(parseInt(value))}>
-            <SelectTrigger className="bg-input border-border text-foreground">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="bg-popover border-border">
-              <SelectItem value="1" className="text-foreground">1 Month</SelectItem>
-              <SelectItem value="3" className="text-foreground">3 Months</SelectItem>
-              <SelectItem value="6" className="text-foreground">6 Months</SelectItem>
-              <SelectItem value="12" className="text-foreground">12 Months</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-2">
-          <Label className="text-sm font-semibold text-foreground">Monthly Service Cost</Label>
-          <Input
-            type="text"
-            value={formatNumber(monthlyCost)}
-            onChange={(e) => setMonthlyCost(parseNumber(e.target.value))}
-            className="bg-input border-border text-foreground"
-          />
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground">Monthly Service Cost</Label>
+            <Input
+              type="text"
+              value={formatNumber(monthlyCost)}
+              onChange={(e) => setMonthlyCost(parseNumber(e.target.value))}
+              className="bg-input border-border text-foreground"
+            />
+          </div>
         </div>
       </div>
     </TooltipProvider>
