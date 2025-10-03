@@ -69,24 +69,24 @@ export const ResultsDashboard = ({
     <div className="space-y-6">
       {/* Top Highlight Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="bg-gradient-to-br from-card to-secondary border-border p-8 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
-          <p className="text-sm text-muted-foreground mb-3 font-medium uppercase tracking-wider">Total Revenue Generated</p>
-          <p className="text-5xl font-bold text-accent mb-2">{formatCurrency(revenue)}</p>
+        <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
+          <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Total Revenue Generated</p>
+          <p className="text-3xl font-bold text-accent">{formatCurrency(revenue)}</p>
         </Card>
 
-        <Card className="bg-gradient-to-br from-card to-secondary border-border p-8 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
-          <p className="text-sm text-muted-foreground mb-3 font-medium uppercase tracking-wider">Return on Investment</p>
-          <p className="text-5xl font-bold text-accent mb-2">{roi.toFixed(1)}%</p>
+        <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
+          <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Return on Investment</p>
+          <p className="text-3xl font-bold text-accent">{roi.toFixed(1)}%</p>
         </Card>
 
-        <Card className="bg-gradient-to-br from-card to-secondary border-border p-8 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
-          <p className="text-sm text-muted-foreground mb-3 font-medium uppercase tracking-wider">Customer LTV</p>
-          <p className="text-5xl font-bold text-accent mb-2">{formatCurrency(customerLTV)}</p>
+        <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
+          <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Customer LTV</p>
+          <p className="text-3xl font-bold text-accent">{formatCurrency(customerLTV)}</p>
         </Card>
       </div>
 
       {/* Funnel Metrics */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <MetricCard 
           icon={TrendingUp}
           label="Total Requests"
@@ -103,18 +103,6 @@ export const ResultsDashboard = ({
           label="Total Replies"
           value={formatNumber(replies)}
           percentage={acceptedConnections > 0 ? (replies / acceptedConnections) * 100 : 0}
-        />
-        <MetricCard 
-          icon={ThumbsUp}
-          label="Positive"
-          value={formatNumber(positiveReplies)}
-          percentage={positiveResponseRate}
-        />
-        <MetricCard 
-          icon={ThumbsDown}
-          label="Negative"
-          value={formatNumber(negativeReplies)}
-          percentage={100 - positiveResponseRate}
         />
         <MetricCard 
           icon={Calendar}
