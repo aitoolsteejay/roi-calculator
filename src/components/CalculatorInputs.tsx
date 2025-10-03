@@ -22,8 +22,10 @@ export interface CalculatorInputsProps {
   setClosingRate: (value: number) => void;
   averageTicketPrice: number;
   setAverageTicketPrice: (value: number) => void;
-  averagePurchasesPerCustomer: number;
-  setAveragePurchasesPerCustomer: (value: number) => void;
+  transactionsPerYear: number;
+  setTransactionsPerYear: (value: number) => void;
+  yearsCustomerStays: number;
+  setYearsCustomerStays: (value: number) => void;
   duration: number;
   setDuration: (value: number) => void;
   monthlyCost: number;
@@ -67,8 +69,10 @@ export const CalculatorInputs = ({
   setClosingRate,
   averageTicketPrice,
   setAverageTicketPrice,
-  averagePurchasesPerCustomer,
-  setAveragePurchasesPerCustomer,
+  transactionsPerYear,
+  setTransactionsPerYear,
+  yearsCustomerStays,
+  setYearsCustomerStays,
   duration,
   setDuration,
   monthlyCost,
@@ -310,14 +314,26 @@ export const CalculatorInputs = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">Purchases / Customer</Label>
+            <Label className="text-sm font-medium text-foreground">Transactions / Year</Label>
             <Input
               type="number"
-              value={averagePurchasesPerCustomer}
-              onChange={(e) => setAveragePurchasesPerCustomer(parseFloat(e.target.value) || 0)}
+              value={transactionsPerYear}
+              onChange={(e) => setTransactionsPerYear(parseFloat(e.target.value) || 0)}
               className="bg-input border-border text-foreground"
               min="0"
-              step="0.1"
+              step="1"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-foreground">Years Customer Stays</Label>
+            <Input
+              type="number"
+              value={yearsCustomerStays}
+              onChange={(e) => setYearsCustomerStays(parseFloat(e.target.value) || 0)}
+              className="bg-input border-border text-foreground"
+              min="0"
+              step="0.5"
             />
           </div>
 

@@ -32,7 +32,8 @@ const Index = () => {
   const [meetingRateFromPositive, setMeetingRateFromPositive] = useState(30);
   const [closingRate, setClosingRate] = useState(0);
   const [averageTicketPrice, setAverageTicketPrice] = useState(0);
-  const [averagePurchasesPerCustomer, setAveragePurchasesPerCustomer] = useState(1);
+  const [transactionsPerYear, setTransactionsPerYear] = useState(1);
+  const [yearsCustomerStays, setYearsCustomerStays] = useState(1);
   const [duration, setDuration] = useState(12);
   const [monthlyCost, setMonthlyCost] = useState(0);
 
@@ -44,7 +45,7 @@ const Index = () => {
   const negativeReplies = Math.round(replies * ((100 - positiveResponseRate) / 100));
   const meetings = Math.round(positiveReplies * (meetingRateFromPositive / 100));
   const deals = Math.round(meetings * (closingRate / 100));
-  const customerLTV = Math.round(averageTicketPrice * averagePurchasesPerCustomer);
+  const customerLTV = Math.round(averageTicketPrice * transactionsPerYear * yearsCustomerStays);
   const revenue = Math.round(deals * customerLTV);
   const totalServiceCost = Math.round(monthlyCost * duration);
   const roi = totalServiceCost > 0 ? Math.round(((revenue - totalServiceCost) / totalServiceCost) * 100) : 0;
@@ -153,8 +154,10 @@ const Index = () => {
                 setClosingRate={setClosingRate}
                 averageTicketPrice={averageTicketPrice}
                 setAverageTicketPrice={setAverageTicketPrice}
-                averagePurchasesPerCustomer={averagePurchasesPerCustomer}
-                setAveragePurchasesPerCustomer={setAveragePurchasesPerCustomer}
+                transactionsPerYear={transactionsPerYear}
+                setTransactionsPerYear={setTransactionsPerYear}
+                yearsCustomerStays={yearsCustomerStays}
+                setYearsCustomerStays={setYearsCustomerStays}
                 duration={duration}
                 setDuration={setDuration}
                 monthlyCost={monthlyCost}
