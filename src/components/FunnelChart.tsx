@@ -28,7 +28,7 @@ export const FunnelChart = ({ data }: FunnelChartProps) => {
                   <span className="text-sm font-bold text-accent">{Math.round(item.value).toLocaleString()}</span>
                   {index > 0 && (
                     <span className="text-xs text-muted-foreground">
-                      ({item.percentage.toFixed(1)}% of prev)
+                      ({Math.round(item.percentage)}% of prev)
                     </span>
                   )}
                 </div>
@@ -49,7 +49,7 @@ export const FunnelChart = ({ data }: FunnelChartProps) => {
                 >
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className={`text-sm font-bold ${isNegative ? 'text-muted-foreground' : 'text-primary-foreground'}`}>
-                      {item.percentage.toFixed(1)}%
+                      {Math.round(item.percentage)}%
                     </span>
                   </div>
                 </div>

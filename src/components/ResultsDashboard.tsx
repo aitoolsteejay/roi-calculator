@@ -73,7 +73,7 @@ export const ResultsDashboard = ({
 
         <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
           <p className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Return on Investment</p>
-          <p className="text-3xl font-bold text-accent">{roi.toFixed(1)}%</p>
+          <p className="text-3xl font-bold text-accent">{Math.round(roi)}%</p>
         </Card>
 
         <Card className="bg-gradient-to-br from-card to-secondary border-border p-6 transition-all duration-300 hover:shadow-[0_0_40px_hsl(45_100%_64%/0.25)]">
