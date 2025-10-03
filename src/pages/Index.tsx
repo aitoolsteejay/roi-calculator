@@ -165,6 +165,7 @@ const Index = () => {
                 negativeReplies={negativeReplies}
                 meetings={meetings}
                 deals={deals}
+                customerLTV={customerLTV}
               />
             </div>
           </div>

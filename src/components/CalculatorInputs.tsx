@@ -35,6 +35,7 @@ export interface CalculatorInputsProps {
   negativeReplies?: number;
   meetings?: number;
   deals?: number;
+  customerLTV?: number;
 }
 
 const currencies = [
@@ -78,6 +79,7 @@ export const CalculatorInputs = ({
   negativeReplies = 0,
   meetings = 0,
   deals = 0,
+  customerLTV = 0,
 }: CalculatorInputsProps) => {
   const formatNumber = (value: number) => {
     return value.toLocaleString('en-US');
@@ -317,6 +319,13 @@ export const CalculatorInputs = ({
               min="0"
               step="0.1"
             />
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <div className="flex justify-between items-center p-3 bg-secondary/30 rounded-lg border border-border/50">
+              <Label className="text-sm font-semibold text-foreground">Customer LTV</Label>
+              <span className="text-lg font-bold text-accent">{currencies.find(c => c.code === currency)?.symbol}{formatNumber(Math.round(customerLTV))}</span>
+            </div>
           </div>
 
           <div className="space-y-2">
