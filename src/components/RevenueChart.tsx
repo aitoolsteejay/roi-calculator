@@ -1,21 +1,27 @@
 import { Card } from "@/components/ui/card";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 interface RevenueChartProps {
   duration: number;
   revenue: number;
   currencySymbol: string;
+  serviceCost: number;
 }
 
-export const RevenueChart = ({ duration, revenue, currencySymbol }: RevenueChartProps) => {
+export const RevenueChart = ({ duration, revenue, currencySymbol, serviceCost }: RevenueChartProps) => {
   const generateData = () => {
     const data = [];
     const revenuePerMonth = revenue / duration;
+    const costPerMonth = serviceCost / duration;
     
     for (let i = 1; i <= duration; i++) {
+      const cumulativeRevenue = revenuePerMonth * i;
+      const cumulativeCost = costPerMonth * i;
       data.push({
         month: `Month ${i}`,
-        revenue: revenuePerMonth * i,
+        revenue: cumulativeRevenue,
+        cost: cumulativeCost,
+        profit: cumulativeRevenue - cumulativeCost,
       });
     }
     
@@ -27,11 +33,19 @@ export const RevenueChart = ({ duration, revenue, currencySymbol }: RevenueChart
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-card border border-border p-3 rounded-lg shadow-lg">
-          <p className="text-sm text-muted-foreground">{payload[0].payload.month}</p>
-          <p className="text-lg font-bold text-accent">
-            {currencySymbol}{Math.round(payload[0].value).toLocaleString()}
-          </p>
+        <div className="bg-card border border-border p-4 rounded-lg shadow-lg">
+          <p className="text-sm text-muted-foreground mb-2 font-semibold">{payload[0].payload.month}</p>
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-accent">
+              Revenue: {currencySymbol}{Math.round(payload[0].payload.revenue).toLocaleString()}
+            </p>
+            <p className="text-sm font-bold text-red-400">
+              Cost: {currencySymbol}{Math.round(payload[0].payload.cost).toLocaleString()}
+            </p>
+            <p className="text-sm font-bold text-green-400">
+              Profit: {currencySymbol}{Math.round(payload[0].payload.profit).toLocaleString()}
+            </p>
+          </div>
         </div>
       );
     }
@@ -40,7 +54,7 @@ export const RevenueChart = ({ duration, revenue, currencySymbol }: RevenueChart
 
   return (
     <Card className="bg-card border-border p-6">
-      <h3 className="text-xl font-bold text-foreground mb-6">Revenue Growth</h3>
+      <h3 className="text-xl font-bold text-foreground mb-6">Revenue vs Profit Growth</h3>
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={data}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(0 0% 20%)" />
@@ -55,13 +69,37 @@ export const RevenueChart = ({ duration, revenue, currencySymbol }: RevenueChart
             tickFormatter={(value) => `${currencySymbol}${(value / 1000).toFixed(0)}k`}
           />
           <Tooltip content={<CustomTooltip />} />
+          <Legend 
+            wrapperStyle={{ paddingTop: '20px' }}
+            iconType="line"
+          />
           <Line 
             type="monotone" 
             dataKey="revenue" 
+            name="Revenue"
             stroke="hsl(45 100% 64%)" 
             strokeWidth={3}
-            dot={{ fill: 'hsl(45 100% 64%)', strokeWidth: 2, r: 5 }}
-            activeDot={{ r: 7, fill: 'hsl(45 100% 64%)' }}
+            dot={{ fill: 'hsl(45 100% 64%)', strokeWidth: 2, r: 4 }}
+            activeDot={{ r: 6, fill: 'hsl(45 100% 64%)' }}
+          />
+          <Line 
+            type="monotone" 
+            dataKey="cost" 
+            name="Service Cost"
+            stroke="hsl(0 70% 60%)" 
+            strokeWidth={2}
+            strokeDasharray="5 5"
+            dot={{ fill: 'hsl(0 70% 60%)', strokeWidth: 2, r: 4 }}
+            activeDot={{ r: 6, fill: 'hsl(0 70% 60%)' }}
+          />
+          <Line 
+            type="monotone" 
+            dataKey="profit" 
+            name="Profit"
+            stroke="hsl(120 70% 50%)" 
+            strokeWidth={3}
+            dot={{ fill: 'hsl(120 70% 50%)', strokeWidth: 2, r: 4 }}
+            activeDot={{ r: 6, fill: 'hsl(120 70% 50%)' }}
           />
         </LineChart>
       </ResponsiveContainer>

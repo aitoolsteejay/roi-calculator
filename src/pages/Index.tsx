@@ -129,6 +129,7 @@ const Index = () => {
                 duration={duration}
                 revenue={revenue}
                 currencySymbol={currencySymbol}
+                serviceCost={totalServiceCost}
               />
             </div>
           </div>
