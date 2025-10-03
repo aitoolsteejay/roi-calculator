@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { CalculatorInputs } from "@/components/CalculatorInputs";
 import { ResultsDashboard } from "@/components/ResultsDashboard";
 import { FunnelChart } from "@/components/FunnelChart";
@@ -6,6 +6,8 @@ import { RevenueChart } from "@/components/RevenueChart";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 import logo from "@/assets/logo.png";
 
 const currencies = {
@@ -21,6 +23,7 @@ const currencies = {
 };
 
 const Index = () => {
+  const resultsRef = useRef<HTMLDivElement>(null);
   const [currency, setCurrency] = useState("USD");
   const [connectionRequests, setConnectionRequests] = useState(0);
   const [acceptanceRate, setAcceptanceRate] = useState(0);
@@ -51,8 +54,47 @@ const Index = () => {
     { label: "Deals Closed", value: deals, percentage: (deals / totalRequests) * 100 },
   ];
 
-  const handleExport = () => {
-    toast.success("Export functionality will be implemented soon!");
+  const handleExport = async () => {
+    if (!resultsRef.current) return;
+    
+    toast.loading("Generating PDF...");
+    
+    try {
+      const canvas = await html2canvas(resultsRef.current, {
+        scale: 2,
+        backgroundColor: "#000000",
+        logging: false,
+      });
+      
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4",
+      });
+      
+      const imgWidth = 210; // A4 width in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      // Add logo
+      pdf.addImage(logo, "PNG", 10, 10, 40, 10);
+      
+      // Add title
+      pdf.setFontSize(20);
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFillColor(0, 0, 0);
+      pdf.rect(0, 0, 210, 297, "F");
+      pdf.text("ROI Calculator Results", 105, 35, { align: "center" });
+      
+      // Add results image
+      pdf.addImage(imgData, "PNG", 0, 45, imgWidth, imgHeight);
+      
+      pdf.save("roi-calculator-results.pdf");
+      toast.success("PDF exported successfully!");
+    } catch (error) {
+      console.error("Export failed:", error);
+      toast.error("Failed to export PDF");
+    }
   };
 
   return (
@@ -111,7 +153,7 @@ const Index = () => {
           </div>
 
           {/* Right Panel - Results */}
-          <div className="lg:col-span-8 space-y-6">
+          <div ref={resultsRef} className="lg:col-span-8 space-y-6">
             <ResultsDashboard
               totalRequests={totalRequests}
               acceptedConnections={acceptedConnections}
