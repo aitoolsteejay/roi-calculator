@@ -28,9 +28,11 @@ const Index = () => {
   const [connectionRequests, setConnectionRequests] = useState(0);
   const [acceptanceRate, setAcceptanceRate] = useState(0);
   const [replyRate, setReplyRate] = useState(0);
-  const [meetingsPer100, setMeetingsPer100] = useState(0);
+  const [positiveResponseRate, setPositiveResponseRate] = useState(50);
+  const [meetingRateFromPositive, setMeetingRateFromPositive] = useState(30);
   const [closingRate, setClosingRate] = useState(0);
-  const [customerLTV, setCustomerLTV] = useState(0);
+  const [averageTicketPrice, setAverageTicketPrice] = useState(0);
+  const [averagePurchasesPerCustomer, setAveragePurchasesPerCustomer] = useState(1);
   const [duration, setDuration] = useState(12);
   const [monthlyCost, setMonthlyCost] = useState(0);
 
@@ -38,8 +40,11 @@ const Index = () => {
   const totalRequests = connectionRequests * duration;
   const acceptedConnections = totalRequests * (acceptanceRate / 100);
   const replies = acceptedConnections * (replyRate / 100);
-  const meetings = replies * (meetingsPer100 / 100);
+  const positiveReplies = replies * (positiveResponseRate / 100);
+  const negativeReplies = replies * ((100 - positiveResponseRate) / 100);
+  const meetings = positiveReplies * (meetingRateFromPositive / 100);
   const deals = meetings * (closingRate / 100);
+  const customerLTV = averageTicketPrice * averagePurchasesPerCustomer;
   const revenue = deals * customerLTV;
   const totalServiceCost = monthlyCost * duration;
   const roi = totalServiceCost > 0 ? ((revenue - totalServiceCost) / totalServiceCost) * 100 : 0;
@@ -47,11 +52,13 @@ const Index = () => {
   const currencySymbol = currencies[currency as keyof typeof currencies];
 
   const funnelData = [
-    { label: "Connection Requests", value: totalRequests, percentage: 100 },
-    { label: "Accepted Connections", value: acceptedConnections, percentage: acceptanceRate },
-    { label: "Replies Received", value: replies, percentage: (replies / totalRequests) * 100 },
-    { label: "Meetings Booked", value: meetings, percentage: (meetings / totalRequests) * 100 },
-    { label: "Deals Closed", value: deals, percentage: (deals / totalRequests) * 100 },
+    { label: "Connection Requests", value: totalRequests, percentage: 100, previousValue: totalRequests },
+    { label: "Accepted Connections", value: acceptedConnections, percentage: acceptanceRate, previousValue: totalRequests },
+    { label: "Total Replies", value: replies, percentage: replies > 0 ? (replies / acceptedConnections) * 100 : 0, previousValue: acceptedConnections },
+    { label: "Positive Responses", value: positiveReplies, percentage: positiveResponseRate, previousValue: replies },
+    { label: "Negative Responses", value: negativeReplies, percentage: 100 - positiveResponseRate, previousValue: replies },
+    { label: "Meetings Booked", value: meetings, percentage: positiveReplies > 0 ? (meetings / positiveReplies) * 100 : 0, previousValue: positiveReplies },
+    { label: "Deals Closed", value: deals, percentage: meetings > 0 ? (deals / meetings) * 100 : 0, previousValue: meetings },
   ];
 
   const handleExport = async () => {
@@ -138,12 +145,16 @@ const Index = () => {
                 setAcceptanceRate={setAcceptanceRate}
                 replyRate={replyRate}
                 setReplyRate={setReplyRate}
-                meetingsPer100={meetingsPer100}
-                setMeetingsPer100={setMeetingsPer100}
+                positiveResponseRate={positiveResponseRate}
+                setPositiveResponseRate={setPositiveResponseRate}
+                meetingRateFromPositive={meetingRateFromPositive}
+                setMeetingRateFromPositive={setMeetingRateFromPositive}
                 closingRate={closingRate}
                 setClosingRate={setClosingRate}
-                customerLTV={customerLTV}
-                setCustomerLTV={setCustomerLTV}
+                averageTicketPrice={averageTicketPrice}
+                setAverageTicketPrice={setAverageTicketPrice}
+                averagePurchasesPerCustomer={averagePurchasesPerCustomer}
+                setAveragePurchasesPerCustomer={setAveragePurchasesPerCustomer}
                 duration={duration}
                 setDuration={setDuration}
                 monthlyCost={monthlyCost}
@@ -158,11 +169,19 @@ const Index = () => {
               totalRequests={totalRequests}
               acceptedConnections={acceptedConnections}
               replies={replies}
+              positiveReplies={positiveReplies}
+              negativeReplies={negativeReplies}
               meetings={meetings}
               deals={deals}
               revenue={revenue}
               roi={roi}
               currencySymbol={currencySymbol}
+              customerLTV={customerLTV}
+              acceptanceRate={acceptanceRate}
+              replyRate={replyRate}
+              positiveResponseRate={positiveResponseRate}
+              meetingRateFromPositive={meetingRateFromPositive}
+              closingRate={closingRate}
             />
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
