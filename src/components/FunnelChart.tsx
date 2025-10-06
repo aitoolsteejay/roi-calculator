@@ -35,16 +35,11 @@ export const FunnelChart = ({ data }: FunnelChartProps) => {
               </div>
               <div className="relative flex items-center justify-center">
                 <div 
-                  className={`relative h-16 transition-all duration-500 ease-out rounded-lg ${
+                  className={`relative h-16 transition-all duration-500 ease-out rounded-xl shadow-lg hover:shadow-xl ${
                     isNegative ? 'bg-gradient-to-r from-muted to-muted-foreground/30' : 'bg-gradient-to-r from-accent to-accent/80'
                   }`}
                   style={{ 
                     width: `${Math.max(widthPercentage, 10)}%`,
-                    clipPath: index === 0 
-                      ? 'polygon(0 0, 100% 0, 95% 100%, 5% 100%)'
-                      : index === data.length - 1
-                      ? 'polygon(5% 0, 95% 0, 90% 100%, 10% 100%)'
-                      : 'polygon(5% 0, 95% 0, 92% 100%, 8% 100%)',
                     borderRadius: '12px'
                   }}
                 >
