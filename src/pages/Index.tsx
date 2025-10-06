@@ -191,6 +191,7 @@ const Index = () => {
               deals={deals}
               revenue={revenue}
               roi={roi}
+              currency={currency}
               currencySymbol={currencySymbol}
               customerLTV={customerLTV}
               acceptanceRate={acceptanceRate}
@@ -201,10 +202,11 @@ const Index = () => {
             />
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              <FunnelChart data={funnelData} />
+              <FunnelChart data={funnelData} currency={currency} />
               <RevenueChart 
                 duration={duration}
                 revenue={revenue}
+                currency={currency}
                 currencySymbol={currencySymbol}
                 serviceCost={totalServiceCost}
               />

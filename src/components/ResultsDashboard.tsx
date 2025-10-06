@@ -11,6 +11,7 @@ interface ResultsDashboardProps {
   deals: number;
   revenue: number;
   roi: number;
+  currency: string;
   currencySymbol: string;
   customerLTV: number;
   acceptanceRate: number;
@@ -30,6 +31,7 @@ export const ResultsDashboard = ({
   deals,
   revenue,
   roi,
+  currency,
   currencySymbol,
   customerLTV,
   acceptanceRate,
@@ -38,8 +40,10 @@ export const ResultsDashboard = ({
   meetingRateFromPositive,
   closingRate,
 }: ResultsDashboardProps) => {
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
+  
   const formatNumber = (value: number) => {
-    return Math.round(value).toLocaleString('en-US');
+    return Math.round(value).toLocaleString(locale);
   };
 
   const formatCurrency = (value: number) => {

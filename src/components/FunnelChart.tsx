@@ -7,9 +7,11 @@ interface FunnelChartProps {
     percentage: number;
     previousValue: number;
   }[];
+  currency: string;
 }
 
-export const FunnelChart = ({ data }: FunnelChartProps) => {
+export const FunnelChart = ({ data, currency }: FunnelChartProps) => {
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
   const maxValue = data[0]?.value || 1;
 
   return (
@@ -25,7 +27,7 @@ export const FunnelChart = ({ data }: FunnelChartProps) => {
               <div className="flex justify-between items-center">
                 <span className="text-sm font-semibold text-foreground">{item.label}</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-accent">{Math.round(item.value).toLocaleString()}</span>
+                  <span className="text-sm font-bold text-accent">{Math.round(item.value).toLocaleString(locale)}</span>
                   {index > 0 && (
                     <span className="text-xs text-muted-foreground">
                       ({Math.round(item.percentage)}% of prev)

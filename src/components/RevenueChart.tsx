@@ -4,11 +4,14 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 interface RevenueChartProps {
   duration: number;
   revenue: number;
+  currency: string;
   currencySymbol: string;
   serviceCost: number;
 }
 
-export const RevenueChart = ({ duration, revenue, currencySymbol, serviceCost }: RevenueChartProps) => {
+export const RevenueChart = ({ duration, revenue, currency, currencySymbol, serviceCost }: RevenueChartProps) => {
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
+  
   const generateData = () => {
     const data = [];
     const revenuePerMonth = revenue / duration;
@@ -37,13 +40,13 @@ export const RevenueChart = ({ duration, revenue, currencySymbol, serviceCost }:
           <p className="text-sm text-muted-foreground mb-2 font-semibold">{payload[0].payload.month}</p>
           <div className="space-y-1">
             <p className="text-sm font-bold text-accent">
-              Revenue: {currencySymbol}{Math.round(payload[0].payload.revenue).toLocaleString()}
+              Revenue: {currencySymbol}{Math.round(payload[0].payload.revenue).toLocaleString(locale)}
             </p>
             <p className="text-sm font-bold text-red-400">
-              Cost: {currencySymbol}{Math.round(payload[0].payload.cost).toLocaleString()}
+              Cost: {currencySymbol}{Math.round(payload[0].payload.cost).toLocaleString(locale)}
             </p>
             <p className="text-sm font-bold text-green-400">
-              Profit: {currencySymbol}{Math.round(payload[0].payload.profit).toLocaleString()}
+              Profit: {currencySymbol}{Math.round(payload[0].payload.profit).toLocaleString(locale)}
             </p>
           </div>
         </div>
