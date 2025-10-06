@@ -124,7 +124,7 @@ export const CalculatorInputs = ({
                   <Info className="w-3.5 h-3.5 text-muted-foreground" />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Number of outbound touchpoints per month</p>
+                  <p>Number of Connection Requests Sent per month</p>
                 </TooltipContent>
               </Tooltip>
             </div>
