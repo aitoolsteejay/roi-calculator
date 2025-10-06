@@ -45,7 +45,13 @@ const Index = () => {
   const negativeReplies = Math.round(replies * ((100 - positiveResponseRate) / 100));
   const meetings = Math.round(positiveReplies * (meetingRateFromPositive / 100));
   const deals = Math.round(meetings * (closingRate / 100));
-  const customerLTV = Math.round(averageTicketPrice * transactionsPerYear * yearsCustomerStays);
+  
+  // LTV Calculation with Duration Proration
+  const fullLifetimeLTV = averageTicketPrice * transactionsPerYear * yearsCustomerStays;
+  const durationYears = duration / 12;
+  const coveredYears = Math.min(durationYears, yearsCustomerStays);
+  const customerLTV = Math.round(averageTicketPrice * transactionsPerYear * coveredYears);
+  
   const revenue = Math.round(deals * customerLTV);
   const totalServiceCost = Math.round(monthlyCost * duration);
   const roi = totalServiceCost > 0 ? Math.round(((revenue - totalServiceCost) / totalServiceCost) * 100) : 0;

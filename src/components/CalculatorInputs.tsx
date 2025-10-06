@@ -117,7 +117,17 @@ export const CalculatorInputs = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-semibold text-foreground">Requests / Month</Label>
+            <div className="flex items-center gap-1.5">
+              <Label className="text-sm font-semibold text-foreground">Monthly Outreach Volume</Label>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Number of outbound touchpoints per month</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <Input
               type="number"
               value={connectionRequests}
@@ -150,13 +160,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Acceptance</Label>
+                <Label className="text-sm font-medium text-foreground">Connection Acceptance Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Accepted = Total Requests × Rate</p>
+                    <p>Percentage of outreach accepted by prospects</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -177,13 +187,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Reply</Label>
+                <Label className="text-sm font-medium text-foreground">Response Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Replies = Accepted × Rate</p>
+                    <p>Percentage of accepted connections who respond</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -204,13 +214,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Positive</Label>
+                <Label className="text-sm font-medium text-foreground">Qualified Response Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Positive = Replies × Rate</p>
+                    <p>Share of responses expressing interest</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -230,7 +240,17 @@ export const CalculatorInputs = ({
 
           <div className="space-y-2 opacity-60">
             <div className="flex justify-between items-center">
-              <Label className="text-xs font-medium text-muted-foreground">Negative (auto)</Label>
+              <div className="flex items-center gap-1.5">
+                <Label className="text-xs font-medium text-muted-foreground">Disengagement Rate (auto)</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Share of responses indicating disinterest</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
               <div className="flex items-baseline gap-2">
                 <span className="text-sm font-bold text-muted-foreground">{negativeResponseRate}%</span>
                 <span className="text-xs text-muted-foreground">= {Math.round(negativeReplies).toLocaleString()}</span>
@@ -247,13 +267,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Meeting</Label>
+                <Label className="text-sm font-medium text-foreground">Meeting Conversion Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Meetings = Positive × Rate</p>
+                    <p>Percentage of qualified responses that lead to meetings</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -274,13 +294,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Closing</Label>
+                <Label className="text-sm font-medium text-foreground">Sales Conversion Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Deals = Meetings × Rate</p>
+                    <p>Percentage of meetings converting to closed deals</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -304,7 +324,17 @@ export const CalculatorInputs = ({
           <h3 className="font-semibold text-foreground">Revenue</h3>
           
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">Avg Ticket Price</Label>
+            <div className="flex items-center gap-1.5">
+              <Label className="text-sm font-medium text-foreground">Average Deal Value</Label>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Average revenue generated per deal</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <Input
               type="text"
               value={formatNumber(averageTicketPrice)}
@@ -314,7 +344,17 @@ export const CalculatorInputs = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">Transactions / Year</Label>
+            <div className="flex items-center gap-1.5">
+              <Label className="text-sm font-medium text-foreground">Annual Transaction Frequency</Label>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Average number of transactions per client each year</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <Input
               type="number"
               value={transactionsPerYear}
@@ -326,7 +366,17 @@ export const CalculatorInputs = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">Years Customer Stays</Label>
+            <div className="flex items-center gap-1.5">
+              <Label className="text-sm font-medium text-foreground">Customer Retention Period</Label>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Average duration clients remain active (years)</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <Input
               type="number"
               value={yearsCustomerStays}
@@ -345,7 +395,17 @@ export const CalculatorInputs = ({
           </div>
 
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-foreground">Monthly Service Cost</Label>
+            <div className="flex items-center gap-1.5">
+              <Label className="text-sm font-medium text-foreground">Monthly Investment with Myntmore</Label>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Monthly spend on MyntMore services</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
             <Input
               type="text"
               value={formatNumber(monthlyCost)}
