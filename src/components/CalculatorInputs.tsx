@@ -87,8 +87,10 @@ export const CalculatorInputs = ({
   fullLifetimeLTV = 0,
   effectiveLTV = 0,
 }: CalculatorInputsProps) => {
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
+  
   const formatNumber = (value: number) => {
-    return value.toLocaleString('en-US');
+    return value.toLocaleString(locale);
   };
 
   const parseNumber = (value: string) => {
