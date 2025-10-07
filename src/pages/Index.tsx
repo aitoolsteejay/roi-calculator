@@ -33,7 +33,7 @@ const Index = () => {
   const [closingRate, setClosingRate] = useState(0);
   const [averageTicketPrice, setAverageTicketPrice] = useState(0);
   const [transactionsPerYear, setTransactionsPerYear] = useState(1);
-  const [yearsCustomerStays, setYearsCustomerStays] = useState(1);
+  const [monthsCustomerStays, setMonthsCustomerStays] = useState(0);
   const [duration, setDuration] = useState(12);
   const [monthlyCost, setMonthlyCost] = useState(0);
 
@@ -44,15 +44,17 @@ const Index = () => {
   const positiveReplies = Math.round(replies * (positiveResponseRate / 100));
   const negativeReplies = Math.round(replies * ((100 - positiveResponseRate) / 100));
   const meetings = Math.round(positiveReplies * (meetingRateFromPositive / 100));
-  const deals = Math.round(meetings * (closingRate / 100));
   
-  // LTV Calculation with Duration Proration
-  const fullLifetimeLTV = averageTicketPrice * transactionsPerYear * yearsCustomerStays;
-  const durationYears = duration / 12;
-  const coveredYears = Math.min(durationYears, yearsCustomerStays);
-  const customerLTV = Math.round(averageTicketPrice * transactionsPerYear * coveredYears);
+  // Sales Conversion Rate Adjustment: +1 percentage point
+  const adjustedClosingRate = Math.min(closingRate + 1, 100);
+  const deals = Math.round(meetings * (adjustedClosingRate / 100));
   
-  const revenue = Math.round(deals * customerLTV);
+  // LTV Calculation with Duration Proration (retention in months)
+  const fullLifetimeLTV = averageTicketPrice * transactionsPerYear * (monthsCustomerStays / 12);
+  const coveredMonths = Math.min(duration, monthsCustomerStays);
+  const effectiveLTV = Math.round(averageTicketPrice * transactionsPerYear * (coveredMonths / 12));
+  
+  const revenue = Math.round(deals * effectiveLTV);
   const totalServiceCost = Math.round(monthlyCost * duration);
   const roi = totalServiceCost > 0 ? Math.round(((revenue - totalServiceCost) / totalServiceCost) * 100) : 0;
 
@@ -162,8 +164,8 @@ const Index = () => {
                 setAverageTicketPrice={setAverageTicketPrice}
                 transactionsPerYear={transactionsPerYear}
                 setTransactionsPerYear={setTransactionsPerYear}
-                yearsCustomerStays={yearsCustomerStays}
-                setYearsCustomerStays={setYearsCustomerStays}
+                monthsCustomerStays={monthsCustomerStays}
+                setMonthsCustomerStays={setMonthsCustomerStays}
                 duration={duration}
                 setDuration={setDuration}
                 monthlyCost={monthlyCost}
@@ -174,7 +176,8 @@ const Index = () => {
                 negativeReplies={negativeReplies}
                 meetings={meetings}
                 deals={deals}
-                customerLTV={customerLTV}
+                fullLifetimeLTV={fullLifetimeLTV}
+                effectiveLTV={effectiveLTV}
               />
             </div>
           </div>
@@ -193,12 +196,14 @@ const Index = () => {
               roi={roi}
               currency={currency}
               currencySymbol={currencySymbol}
-              customerLTV={customerLTV}
+              fullLifetimeLTV={fullLifetimeLTV}
+              effectiveLTV={effectiveLTV}
               acceptanceRate={acceptanceRate}
               replyRate={replyRate}
               positiveResponseRate={positiveResponseRate}
               meetingRateFromPositive={meetingRateFromPositive}
               closingRate={closingRate}
+              adjustedClosingRate={adjustedClosingRate}
             />
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

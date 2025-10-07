@@ -24,8 +24,8 @@ export interface CalculatorInputsProps {
   setAverageTicketPrice: (value: number) => void;
   transactionsPerYear: number;
   setTransactionsPerYear: (value: number) => void;
-  yearsCustomerStays: number;
-  setYearsCustomerStays: (value: number) => void;
+  monthsCustomerStays: number;
+  setMonthsCustomerStays: (value: number) => void;
   duration: number;
   setDuration: (value: number) => void;
   monthlyCost: number;
@@ -37,7 +37,8 @@ export interface CalculatorInputsProps {
   negativeReplies?: number;
   meetings?: number;
   deals?: number;
-  customerLTV?: number;
+  fullLifetimeLTV?: number;
+  effectiveLTV?: number;
 }
 
 const currencies = [
@@ -71,8 +72,8 @@ export const CalculatorInputs = ({
   setAverageTicketPrice,
   transactionsPerYear,
   setTransactionsPerYear,
-  yearsCustomerStays,
-  setYearsCustomerStays,
+  monthsCustomerStays,
+  setMonthsCustomerStays,
   duration,
   setDuration,
   monthlyCost,
@@ -83,7 +84,8 @@ export const CalculatorInputs = ({
   negativeReplies = 0,
   meetings = 0,
   deals = 0,
-  customerLTV = 0,
+  fullLifetimeLTV = 0,
+  effectiveLTV = 0,
 }: CalculatorInputsProps) => {
   const formatNumber = (value: number) => {
     return value.toLocaleString('en-US');
@@ -345,13 +347,13 @@ export const CalculatorInputs = ({
 
           <div className="space-y-2">
             <div className="flex items-center gap-1.5">
-              <Label className="text-sm font-medium text-foreground">Annual Transaction Frequency</Label>
+              <Label className="text-sm font-medium text-foreground">Invoices Raised (per Year)</Label>
               <Tooltip>
                 <TooltipTrigger>
                   <Info className="w-3.5 h-3.5 text-muted-foreground" />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Average number of transactions per client each year</p>
+                  <p>Average number of invoices (transactions) a typical client generates per year</p>
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -367,30 +369,54 @@ export const CalculatorInputs = ({
 
           <div className="space-y-2">
             <div className="flex items-center gap-1.5">
-              <Label className="text-sm font-medium text-foreground">Customer Retention Period</Label>
+              <Label className="text-sm font-medium text-foreground">Customer Retention Period (months)</Label>
               <Tooltip>
                 <TooltipTrigger>
                   <Info className="w-3.5 h-3.5 text-muted-foreground" />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Average duration clients remain active (years)</p>
+                  <p>Average number of months a client remains active</p>
                 </TooltipContent>
               </Tooltip>
             </div>
             <Input
               type="number"
-              value={yearsCustomerStays}
-              onChange={(e) => setYearsCustomerStays(parseFloat(e.target.value) || 0)}
+              value={monthsCustomerStays}
+              onChange={(e) => setMonthsCustomerStays(Math.round(parseFloat(e.target.value) || 0))}
               className="bg-input border-border text-foreground"
               min="0"
-              step="0.5"
+              step="1"
             />
           </div>
 
           <div className="space-y-2 pt-2">
             <div className="flex justify-between items-center p-3 bg-secondary/30 rounded-lg border border-border/50">
-              <Label className="text-sm font-semibold text-foreground">Customer LTV</Label>
-              <span className="text-lg font-bold text-accent">{currencies.find(c => c.code === currency)?.symbol}{formatNumber(Math.round(customerLTV))}</span>
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-semibold text-foreground">Customer LTV (Lifetime)</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Total lifetime value = Average Deal Value × Invoices per Year × (Retention Months ÷ 12)</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <span className="text-lg font-bold text-accent">{currencies.find(c => c.code === currency)?.symbol}{formatNumber(Math.round(fullLifetimeLTV))}</span>
+            </div>
+            <div className="flex justify-between items-center p-3 bg-accent/10 rounded-lg border border-accent/20">
+              <div className="flex items-center gap-1.5">
+                <Label className="text-sm font-semibold text-foreground">Effective LTV (for duration)</Label>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="w-3.5 h-3.5 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <p>Effective LTV = Average Deal Value × Invoices per Year × (Covered Months ÷ 12). Covered Months = min(Duration, Retention). We prorate lifetime value to match the selected ROI duration.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <span className="text-lg font-bold text-accent">{currencies.find(c => c.code === currency)?.symbol}{formatNumber(Math.round(effectiveLTV))}</span>
             </div>
           </div>
 
