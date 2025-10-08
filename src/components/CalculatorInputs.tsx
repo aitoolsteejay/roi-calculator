@@ -218,13 +218,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Qualified Response Rate</Label>
+                <Label className="text-sm font-medium text-foreground">Positive Response Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Share of responses expressing interest</p>
+                    <p>Share of replies that express interest</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -271,13 +271,13 @@ export const CalculatorInputs = ({
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <Label className="text-sm font-medium text-foreground">Meeting Conversion Rate</Label>
+                <Label className="text-sm font-medium text-foreground">Meeting Show-Up Rate</Label>
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Percentage of qualified responses that lead to meetings</p>
+                    <p>Share of scheduled meetings where the prospect attends</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -304,7 +304,7 @@ export const CalculatorInputs = ({
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Percentage of meetings converting to closed deals</p>
+                    <p>Percentage of meetings that become closed deals (user input). An adjusted +1 percentage point uplift is applied in calculations.</p>
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -317,7 +317,7 @@ export const CalculatorInputs = ({
               value={[closingRate]}
               onValueChange={(value) => setClosingRate(value[0])}
               max={100}
-              step={5}
+              step={1}
               className="cursor-pointer"
             />
           </div>
