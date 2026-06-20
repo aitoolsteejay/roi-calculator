@@ -78,7 +78,7 @@ const Index = () => {
     try {
       const canvas = await html2canvas(resultsRef.current, {
         scale: 2,
-        backgroundColor: "#000000",
+        backgroundColor: "#ffffff",
         logging: false,
       });
       
